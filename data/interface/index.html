@@ -4,163 +4,418 @@
     <meta charset="UTF-8">
     <title>2048 Prime</title>
     <link type="text/css" rel="stylesheet" href="index.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script type="text/javascript" src="resources/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
   </head>
   <body>
     <div class="toolbar">
-      <div id="reload" title="Reload UI">
-        <svg height="13" width="13" viewBox="0 0 512 512">
+      <div id="reload" title="Reload UI" role="button" tabindex="0" aria-label="Reload">
+        <svg height="14" width="14" viewBox="0 0 512 512">
           <path d="M281.525,228.102l104.758-78.042 c12.082-12.085,12.082-24.259,0-36.342L281.525,35.674c-3.274-2.359-7.359-3.725-11.723-3.725c-10.992,0-19.803,8.536-19.803,19.083  v35.429C144.611,86.737,59.205,172.046,59.205,277.258c0,105.396,85.672,190.793,191.248,190.793 c98.03,0,178.809-73.498,189.977-168.169c0.092-0.275,0.367-3.187,0.367-4.455c0-9.992-8.181-18.169-18.261-18.169h-45.793 c-14.993,0-26.349,10.355-27.893,18.986c-8.811,46.156-49.519,80.954-98.397,80.954c-55.329,0-100.127-44.701-100.127-99.94 c0-55.064,44.523-99.667,99.674-99.941v35.437c0,10.541,8.811,19.076,19.803,19.076C274.166,231.83,278.251,230.471,281.525,228.102 z"/>
         </svg>
       </div>
-      <div id="theme" title="Dark | Light mode">
-        <svg width="11" height="11" viewBox="0 0 122.8799 122.8799">
-          <path d="M 63.550085,1.4875858 A 60.101027,60.101027 0 0 0 3.45,61.587666 60.101027,60.101027 0 0 0 63.550085,121.6899 60.101027,60.101027 0 0 0 119.56373,83.196612 50.463617,50.463617 0 0 1 102.0998,86.352622 50.463617,50.463617 0 0 1 51.637166,35.887862 50.463617,50.463617 0 0 1 65.189815,1.5691534 60.101027,60.101027 0 0 0 63.550085,1.4875858 Z"/>
-        </svg>						
+      <div id="newgame" title="New game" role="button" tabindex="0" aria-label="New game">
+        <svg width="14" height="14" viewBox="0 0 122.8799 122.8799">
+          <rect width="117.37268" height="13.079653" x="2.4979999" y="54.916737"></rect>
+          <rect width="117.37268" height="13.079653" x="2.7702174" y="-67.724174" transform="rotate(90)"></rect>
+        </svg>
       </div>
-      <div id="support" title="Open support page">
-        <svg height="13" width="13" viewBox="0 0 1792 1792">
+      <div id="theme" title="Theme: Auto" role="button" tabindex="0" aria-label="Change theme">
+        <svg width="12" height="12" viewBox="0 0 122.8799 122.8799">
+          <path d="M 63.550085,1.4875858 A 60.101027,60.101027 0 0 0 3.45,61.587666 60.101027,60.101027 0 0 0 63.550085,121.6899 60.101027,60.101027 0 0 0 119.56373,83.196612 50.463617,50.463617 0 0 1 102.0998,86.352622 50.463617,50.463617 0 0 1 51.637166,35.887862 50.463617,50.463617 0 0 1 65.189815,1.5691534 60.101027,60.101027 0 0 0 63.550085,1.4875858 Z"/>
+        </svg>
+      </div>
+      <div id="sound" title="Sound off" role="button" tabindex="0" aria-label="Toggle sound" class="off">
+        <svg width="15" height="15" viewBox="0 0 20 20">
+          <path d="M5 7H1v6h4l5 5V2L5 7zm11.36 9.36l-1.41-1.41a6.98 6.98 0 0 0 0-9.9l1.41-1.41a8.97 8.97 0 0 1 0 12.72zm-2.82-2.82l-1.42-1.42a3 3 0 0 0 0-4.24l1.42-1.42a4.98 4.98 0 0 1 0 7.08z"/>
+        </svg>
+      </div>
+      <div id="options" title="Settings" role="button" tabindex="0" aria-label="Settings">
+        <svg width="13" height="13" viewBox="0 0 28 28">
+          <g transform="matrix(2.1646693,0,0,2.1646693,-1004.7755,-822.57435)">
+            <g transform="translate(464,380)">
+              <path d="M 5.291747 7.3914293e-06 C 5.143599 7.3914293e-06 4.9923362 0.079047754 4.9669283 0.25986233 L 4.7070734 2.0147854 C 4.3170741 2.1447853 3.8930007 2.3918547 3.6017877 2.665325 L 2.0417558 2.0147854 C 1.8467562 1.9497856 1.679114 1.996668 1.5870096 2.1447129 L 0.28683269 4.4202481 C 0.24592767 4.5195349 0.2867604 4.7161217 0.41676016 4.8100305 L 1.7819008 5.8503525 C 1.70197 6.2886408 1.709374 6.7144634 1.7819008 7.1496272 L 0.41676016 8.2549129 C 0.2867604 8.3849125 0.28679703 8.5146959 0.35179643 8.6446953 L 1.6519734 10.920231 C 1.7169742 10.985231 1.8467562 11.050195 2.0417558 10.985194 L 3.6667514 10.334655 C 3.9917509 10.594653 4.3416255 10.821626 4.7720371 10.985194 L 5.0318921 12.675154 C 5.0318921 12.805155 5.161711 12.935009 5.3567107 12.935009 L 7.9570646 12.935009 C 8.0870641 12.935009 8.2818833 12.805155 8.2818833 12.675154 L 8.5417382 10.985194 C 8.9425138 10.855195 9.3220246 10.594653 9.647024 10.334655 L 11.27202 10.985194 C 11.402018 11.050194 11.596803 10.985266 11.661802 10.855267 L 12.961979 8.5797316 C 13.026979 8.449732 13.027015 8.2549495 12.897015 8.1899492 L 11.401947 7.1496272 C 11.481867 6.7113382 11.474477 6.2855156 11.401947 5.8503525 L 12.767088 4.7450668 C 12.897089 4.615067 12.897052 4.485284 12.832051 4.3552844 L 11.531875 2.0797491 C 11.466875 2.0147493 11.337092 1.9497857 11.142092 2.0147854 L 9.5170965 2.665325 C 9.1920973 2.405326 8.8287526 2.1447853 8.4118108 2.0147854 L 8.1519558 0.32482606 C 8.1298436 0.19516072 8.0366195 7.3914293e-06 7.8921009 7.3914293e-06 L 5.291747 7.3914293e-06 z M 6.591924 4.2253569 C 7.8269211 4.2253569 8.8665569 5.2649922 8.8665569 6.4999899 C 8.8665569 7.7349872 7.8269211 8.7746228 6.591924 8.7746228 C 5.356926 8.7746228 4.3163887 7.7349872 4.3163887 6.4999899 C 4.3163887 5.2649922 5.356926 4.2253569 6.591924 4.2253569 z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div id="popout" title="Open in window" role="button" tabindex="0" aria-label="Open in window">
+        <svg class="window" width="12" height="12" viewBox="0 0 18 18">
+          <path d="M 2 0 C 0.9 0 0 0.9 0 2 L 0 16 C 0 17.1 0.9 18 2 18 L 16 18 C 17.1 18 18 17.1 18 16 L 18 2 C 18 0.9 17.1 0 16 0 L 2 0 z M 2 6 L 16 6 L 16 16 L 2 16 L 2 6 z "/>
+        </svg>
+        <svg class="tab" width="12" height="12" viewBox="0 0 18 18">
+          <path d="M 2 0 C 0.9 0 0 0.9 0 2 L 0 16 C 0 17.1 0.9 18 2 18 L 16 18 C 17.1 18 18 17.1 18 16 L 18 2 C 18 0.9 17.1 0 16 0 Z M 2 6 L 16 6 L 16 16 L 2 16 Z M 2 2 L 9 2 L 9 6 L 2 6 Z"/>
+        </svg>
+      </div>
+      <div id="support" title="Open support page" role="button" tabindex="0" aria-label="Support">
+        <svg height="14" width="14" viewBox="0 0 1792 1792">
           <path d="M1088 1256v240q0 16-12 28t-28 12h-240q-16 0-28-12t-12-28v-240q0-16 12-28t28-12h240q16 0 28 12t12 28zm316-600q0 54-15.5 101t-35 76.5-55 59.5-57.5 43.5-61 35.5q-41 23-68.5 65t-27.5 67q0 17-12 32.5t-28 15.5h-240q-15 0-25.5-18.5t-10.5-37.5v-45q0-83 65-156.5t143-108.5q59-27 84-56t25-76q0-42-46.5-74t-107.5-32q-65 0-108 29-35 25-107 115-13 16-31 16-12 0-25-8l-164-125q-13-10-15.5-25t5.5-28q160-266 464-266 80 0 161 31t146 83 106 127.5 41 158.5z"/>
         </svg>
       </div>
-      <div id="donation" title="Make a donation">
-        <svg height="12" width="12" viewBox="-0.709 -11.555 141.732 141.732">
+      <div id="donation" title="Make a donation" role="button" tabindex="0" aria-label="Donate">
+        <svg height="13" width="13" viewBox="-0.709 -11.555 141.732 141.732">
           <path d="M140.314,37.654C140.314,16.858,123.402,0,102.537,0c-13.744,0-25.77,7.317-32.379,18.255C63.549,7.317,51.521,0,37.777,0 C16.912,0,0,16.858,0,37.654c0,10.821,4.588,20.57,11.922,27.438h-0.01l54.084,51.584c0.992,1.188,2.48,1.945,4.148,1.945 c1.545,0,2.936-0.653,3.92-1.696l54.346-51.833h-0.016C135.729,58.225,140.314,48.476,140.314,37.654"/>
         </svg>
       </div>
     </div>
     <div class="container">
-      <table>
-        <tr>
-          <td>
-            <table class="main" id="main"></table>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <table class="color">
-              <tr>
-                <td hue="0" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="10" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="20" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="30" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="40" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="120" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="190" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="210" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="240" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="270" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="300" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-                <td hue="320" saturation="80" lightness="75" alphavalue="1" class="HSLA"></td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td class="toggle" id="toggle" title="Show | Hide Settings">
-            <svg height="12" width="12" viewBox="0 0 24 24">
-              <path d="M 12,5.2938336 0.29298451,17.000849 1.9983928,18.706257 12,8.7046496 22.001608,18.706257 23.707015,17.000849 Z"/>
+      <div class="view" id="view-game">
+        <table>
+          <tr>
+            <td>
+              <table class="status">
+                <tr>
+                  <td>
+                    <span class="label">Score</span>
+                    <span class="value" id="score">0</span>
+                  </td>
+                  <td>
+                    <span class="label">Best</span>
+                    <span class="value" id="best">0</span>
+                  </td>
+                  <td>
+                    <span class="label">Moves</span>
+                    <span class="value" id="moves">0</span>
+                  </td>
+                  <td>
+                    <span class="label">Time</span>
+                    <span class="value" id="time">0:00</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="boardwrap">
+                <table class="main" id="main"></table>
+                <div class="overlay" id="overlay" hidden>
+                  <div class="overlay-card">
+                    <div class="overlay-title" id="overlay-title"></div>
+                    <div class="overlay-text" id="overlay-text"></div>
+                    <div class="overlay-grid" id="overlay-grid" hidden></div>
+                    <div class="overlay-actions">
+                      <button id="overlay-new">New Game</button>
+                      <button id="overlay-undo">Undo</button>
+                      <button id="overlay-keep">Keep Going</button>
+                      <button id="overlay-close" hidden>Close</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <table class="color">
+                <tr>
+                  <td id="swatch-classic" title="Classic colors"></td>
+                  <td hue="0" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 0"></td>
+                  <td hue="10" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 10"></td>
+                  <td hue="20" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 20"></td>
+                  <td hue="30" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 30"></td>
+                  <td hue="40" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 40"></td>
+                  <td hue="120" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 120"></td>
+                  <td hue="190" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 190"></td>
+                  <td hue="210" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 210"></td>
+                  <td hue="240" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 240"></td>
+                  <td hue="270" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 270"></td>
+                  <td hue="300" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 300"></td>
+                  <td hue="320" saturation="80" lightness="75" alphavalue="1" class="HSLA" title="Hue 320"></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="toggle" id="toggle" title="Show | Hide quick bar" role="button" tabindex="0" aria-label="Show or hide the quick bar">
+              <svg height="12" width="12" viewBox="0 0 24 24">
+                <path d="M 12,5.2938336 0.29298451,17.000849 1.9983928,18.706257 12,8.7046496 22.001608,18.706257 23.707015,17.000849 Z"/>
+              </svg>
+              <svg height="12" width="12" viewBox="0 0 24 24">
+                <path d="M 12,18.706257 0.29298451,6.9992413 1.9983928,5.2938336 12,15.295441 22.001608,5.2938336 23.707015,6.9992413 Z"/>
+              </svg>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <table class="quick">
+                <tr>
+                  <td class="half">
+                    <table>
+                      <tr>
+                        <td class="left">Game</td>
+                        <td>
+                          <button id="qinit" title="Reset the current game (best scores are kept)">Reset</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="left">Score</td>
+                        <td>
+                          <button title="Current Score" id="quickscore">0</button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="left">Best</td>
+                        <td>
+                          <button title="Highest Score" id="quickbest">0</button>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td class="half">
+                    <table>
+                      <tr>
+                        <td>
+                          <button id="qhint" title="Show a hint">?</button>
+                        </td>
+                        <td class="right">Hint</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <button id="qauto" title="Auto play">Auto</button>
+                        </td>
+                        <td class="right">Play</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <input title="Auto Play Speed (ms)" id="qspeed" type="number" min="30" max="10000" value="300" placeholder="300 ms">
+                        </td>
+                        <td class="right">Speed (ms)</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <table class="keyboard">
+                <tr>
+                  <td id="undo" class="transparent pointer" title="Undo" role="button" tabindex="0" aria-label="Undo">
+                    <svg width="14" height="14" viewBox="0 0 24 24">
+                      <path d="M 10.762925,0.8290477 1.6085739,7.5838136 10.762925,14.338578 V 9.661421 h 2.796128 c 2.624831,0 4.677158,2.052324 4.677158,4.677157 0,2.624833 -2.052325,4.677161 -4.677158,4.677159 H 1.6085739 v 4.155215 H 13.559053 c 4.857091,0 8.832373,-3.975281 8.832373,-8.832374 0,-4.8570915 -3.975282,-8.8323718 -8.832373,-8.8323718 h -2.796128 z"/>
+                    </svg>
+                  </td>
+                  <td id="button-up" data-key="38" role="button" tabindex="0" aria-label="Move up">
+                    <svg width="14" height="14" viewBox="0 0 16 16">
+                      <path d="M 7,0.625 2.54,6 C 2.287,6.305 2,6.539 2,7 2,7.625 2.516,8 3,8 H 6 V 15 C 6,15.55 6.45,16 7,16 H 9 C 9.55,16 10,15.55 10,15 V 8 H 13 C 13.484,8 14,7.625 14,7 14,6.539 13.713,6.305 13.46,6 L 9,0.625 C 8.688,0.242 8.445,0 8,0 7.555,0 7.313,0.242 7,0.625 Z"/>
+                    </svg>
+                  </td>
+                  <td id="redo" class="transparent pointer" title="Redo" role="button" tabindex="0" aria-label="Redo">
+                    <svg width="14" height="14" viewBox="0 0 24 24">
+                      <path d="m 13.237075,0.8290477 9.154351,6.7547659 -9.154351,6.7547644 V 9.661421 h -2.796128 c -2.6248311,0 -4.6771581,2.052324 -4.6771581,4.677157 0,2.624833 2.052325,4.677161 4.6771581,4.677159 h 11.950479 v 4.155215 H 10.440947 c -4.8570911,0 -8.8323731,-3.975281 -8.8323731,-8.832374 0,-4.8570915 3.975282,-8.8323718 8.8323731,-8.8323718 h 2.796128 z"/>
+                    </svg>
+                  </td>
+                </tr>
+                <tr>
+                  <td id="button-left" data-key="37" role="button" tabindex="0" aria-label="Move left">
+                    <svg width="14" height="14" viewBox="0 0 16 16">
+                      <path d="M 0.625,7 6,2.54 C 6.305,2.287 6.539,2 7,2 7.625,2 8,2.516 8,3 V 6 H 15 C 15.55,6 16,6.45 16,7 V 9 C 16,9.55 15.55,10 15,10 H 8 V 13 C 8,13.484 7.625,14 7,14 6.539,14 6.305,13.713 6,13.46 L 0.625,9 C 0.242,8.688 0,8.445 0,8 0,7.555 0.242,7.313 0.625,7 Z"/>
+                    </svg>
+                  </td>
+                  <td id="button-down" data-key="40" role="button" tabindex="0" aria-label="Move down">
+                    <svg width="14" height="14" viewBox="0 0 16 16">
+                      <path d="M 7,15.375 2.54,10 C 2.287,9.695 2,9.461 2,9 2,8.375 2.516,8 3,8 H 6 V 1 C 6,0.45 6.45,0 7,0 H 9 C 9.55,0 10,0.45 10,1 V 8 H 13 C 13.484,8 14,8.375 14,9 14,9.461 13.713,9.695 13.46,10 L 9,15.375 C 8.688,15.758 8.445,16 8,16 7.555,16 7.313,15.758 7,15.375 Z"/>
+                    </svg>
+                  </td>
+                  <td id="button-right" data-key="39" role="button" tabindex="0" aria-label="Move right">
+                    <svg width="14" height="14" viewBox="0 0 16 16">
+                      <path d="M 15.375,7 10,2.54 C 9.695,2.287 9.461,2 9,2 8.375,2 8,2.516 8,3 V 6 H 1 C 0.45,6 0,6.45 0,7 V 9 C 0,9.55 0.45,10 1,10 H 8 V 13 C 8,13.484 8.375,14 9,14 9.461,14 9.695,13.713 10,13.46 L 15.375,9 C 15.758,8.688 16,8.445 16,8 16,7.555 15.758,7.313 15.375,7 Z"/>
+                    </svg>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="view" id="view-settings" hidden>
+        <div class="settingshead">
+          <span id="backbutton" title="Back to the game" role="button" tabindex="0" aria-label="Back to the game">
+            <svg width="13" height="13" viewBox="0 0 16 16">
+              <path d="M 8 0.33007812 L 7.8222656 0.50585938 L 0.33007812 8 L 8 15.669922 L 9.6347656 14.037109 L 4.7636719 9.1640625 L 15.566406 9.1640625 L 15.566406 6.8359375 L 4.7636719 6.8359375 L 9.6347656 1.9628906 L 8 0.33007812 z"/>
             </svg>
-            <svg height="12" width="12" viewBox="0 0 24 24">
-              <path d="M 12,18.706257 0.29298451,6.9992413 1.9983928,5.2938336 12,15.295441 22.001608,5.2938336 23.707015,6.9992413 Z"/>
+          </span>
+          <span id="reloadbutton" title="Reload UI" role="button" tabindex="0" aria-label="Reload UI">
+            <svg width="13" height="13" viewBox="0 0 512 512">
+              <path d="M281.525,228.102l104.758-78.042 c12.082-12.085,12.082-24.259,0-36.342L281.525,35.674c-3.274-2.359-7.359-3.725-11.723-3.725c-10.992,0-19.803,8.536-19.803,19.083  v35.429C144.611,86.737,59.205,172.046,59.205,277.258c0,105.396,85.672,190.793,191.248,190.793 c98.03,0,178.809-73.498,189.977-168.169c0.092-0.275,0.367-3.187,0.367-4.455c0-9.992-8.181-18.169-18.261-18.169h-45.793 c-14.993,0-26.349,10.355-27.893,18.986c-8.811,46.156-49.519,80.954-98.397,80.954c-55.329,0-100.127-44.701-100.127-99.94 c0-55.064,44.523-99.667,99.674-99.941v35.437c0,10.541,8.811,19.076,19.803,19.076C274.166,231.83,278.251,230.471,281.525,228.102 z"/>
             </svg>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <table class="settings">
-              <tr>
-                <td class="half">
-                  <table>
-                    <tr>
-                      <td class="left">Game</td>
-                      <td>
-                        <button id ="init">Reset</button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="left">Score</td>
-                      <td>
-                        <button title="Current Score" id="score">0</button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="left">Best</td>
-                      <td>
-                        <button title="Highest Score" id="best">0</button>
-                      </td>
-                    </tr>
-                  </table>
-                </td>
-                <td class="half">
-                  <table>
-                    <tr>
-                      <td>
-                        <button id="hint">?</button>
-                      </td>
-                      <td class="right">Hint</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <button id="auto">Auto</button>
-                      </td>
-                      <td class="right">Play</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input title="Auto Play Speed (ms)" id="speed" type="number" min=30 max=10000 value=300 placeholder="300 ms">
-                      </td>
-                      <td class="right">Speed (ms)</td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <table class="keyboard">
-              <tr>
-                <td id="undo" class="transparent pointer" title="Undo">
-                  <svg width="14" height="14" viewBox="0 0 24 24">
-                    <path d="M 10.762925,0.8290477 1.6085739,7.5838136 10.762925,14.338578 V 9.661421 h 2.796128 c 2.624831,0 4.677158,2.052324 4.677158,4.677157 0,2.624833 -2.052325,4.677161 -4.677158,4.677159 H 1.6085739 v 4.155215 H 13.559053 c 4.857091,0 8.832373,-3.975281 8.832373,-8.832374 0,-4.8570915 -3.975282,-8.8323718 -8.832373,-8.8323718 h -2.796128 z"/>
-                  </svg>
-                </td>
-                <td id="button-up" data=38>
-                  <svg width="14" height="14" viewBox="0 0 16 16">
-                    <path d="M 7,0.625 2.54,6 C 2.287,6.305 2,6.539 2,7 2,7.625 2.516,8 3,8 H 6 V 15 C 6,15.55 6.45,16 7,16 H 9 C 9.55,16 10,15.55 10,15 V 8 H 13 C 13.484,8 14,7.625 14,7 14,6.539 13.713,6.305 13.46,6 L 9,0.625 C 8.688,0.242 8.445,0 8,0 7.555,0 7.313,0.242 7,0.625 Z"/>
-                  </svg>
-                </td>
-                <td id="redo" class="transparent pointer" title="Redo">
-                  <svg width="14" height="14" viewBox="0 0 24 24">
-                    <path d="m 13.237075,0.8290477 9.154351,6.7547659 -9.154351,6.7547644 V 9.661421 h -2.796128 c -2.6248311,0 -4.6771581,2.052324 -4.6771581,4.677157 0,2.624833 2.052325,4.677161 4.6771581,4.677159 h 11.950479 v 4.155215 H 10.440947 c -4.8570911,0 -8.8323731,-3.975281 -8.8323731,-8.832374 0,-4.8570915 3.975282,-8.8323718 8.8323731,-8.8323718 h 2.796128 z"/>
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <td id="button-left" data=37>
-                  <svg width="14" height="14" viewBox="0 0 16 16">
-                    <path d="M 0.625,7 6,2.54 C 6.305,2.287 6.539,2 7,2 7.625,2 8,2.516 8,3 V 6 H 15 C 15.55,6 16,6.45 16,7 V 9 C 16,9.55 15.55,10 15,10 H 8 V 13 C 8,13.484 7.625,14 7,14 6.539,14 6.305,13.713 6,13.46 L 0.625,9 C 0.242,8.688 0,8.445 0,8 0,7.555 0.242,7.313 0.625,7 Z"/>
-                  </svg>
-                </td>
-                <td id="button-down" data=40>
-                  <svg width="14" height="14" viewBox="0 0 16 16">
-                    <path d="M 7,15.375 2.54,10 C 2.287,9.695 2,9.461 2,9 2,8.375 2.516,8 3,8 H 6 V 1 C 6,0.45 6.45,0 7,0 H 9 C 9.55,0 10,0.45 10,1 V 8 H 13 C 13.484,8 14,8.375 14,9 14,9.461 13.713,9.695 13.46,10 L 9,15.375 C 8.688,15.758 8.445,16 8,16 7.555,16 7.313,15.758 7,15.375 Z"/>
-                  </svg>
-                </td>
-                <td id="button-right" data=39>
-                  <svg width="14" height="14" viewBox="0 0 16 16">
-                    <path d="M 15.375,7 10,2.54 C 9.695,2.287 9.461,2 9,2 8.375,2 8,2.516 8,3 V 6 H 1 C 0.45,6 0,6.45 0,7 V 9 C 0,9.55 0.45,10 1,10 H 8 V 13 C 8,13.484 8.375,14 9,14 9.461,14 9.695,13.713 10,13.46 L 15.375,9 C 15.758,8.688 16,8.445 16,8 16,7.555 15.758,7.313 15.375,7 Z"/>
-                  </svg>
-                </td>
-              </tr>
-            </table>
-           </td>
-        </tr>
-      </table>
+          </span>
+        </div>
+        <table class="settings">
+          <tr>
+            <td class="section" colspan="2">Game</td>
+          </tr>
+          <tr>
+            <td class="data" title="Number of tiles per row; changing it may start a new game">Board size</td>
+            <td class="input radios">
+              <span class="opt"><input type="radio" name="size" id="size-3" value="3"><label for="size-3">3×3</label></span>
+              <span class="opt"><input type="radio" name="size" id="size-4" value="4" checked><label for="size-4">4×4</label></span>
+              <span class="opt"><input type="radio" name="size" id="size-5" value="5"><label for="size-5">5×5</label></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Undo history size (1 - 50)"><label for="undodepth">Undo depth</label></td>
+            <td class="input">
+              <input type="number" id="undodepth" min="1" max="50" value="30" title="Undo history size (1 - 50)">
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Show the foldable quick bar (Reset, Score, Best, Hint, Auto play and Speed) below the board">Quick bar</td>
+            <td class="input radios">
+              <span class="opt"><input type="radio" name="quickbar" id="quickbar-show" value="show"><label for="quickbar-show">Show</label></span>
+              <span class="opt"><input type="radio" name="quickbar" id="quickbar-hide" value="hide"><label for="quickbar-hide">Hide</label></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Show the new game button in the toolbar">New game button</td>
+            <td class="input radios">
+              <span class="opt"><input type="radio" name="newgame" id="newgame-show" value="show" checked><label for="newgame-show">Show</label></span>
+              <span class="opt"><input type="radio" name="newgame" id="newgame-hide" value="hide"><label for="newgame-hide">Hide</label></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Reset the current game (best scores are kept)">Game</td>
+            <td class="input">
+              <button id="init" title="Reset the current game (best scores are kept)">Reset</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="section" colspan="2">Auto Play</td>
+          </tr>
+          <tr>
+            <td class="data" title="Auto play search depth: Fast is quickest, Strong looks further ahead">Strength</td>
+            <td class="input radios">
+              <span class="opt"><input type="radio" name="strength" id="strength-fast" value="fast"><label for="strength-fast">Fast</label></span>
+              <span class="opt"><input type="radio" name="strength" id="strength-normal" value="normal" checked><label for="strength-normal">Normal</label></span>
+              <span class="opt"><input type="radio" name="strength" id="strength-strong" value="strong"><label for="strength-strong">Strong</label></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Auto play speed (30 - 10000)"><label for="speed">Speed (ms)</label></td>
+            <td class="input">
+              <input type="number" id="speed" min="30" max="10000" value="300" placeholder="300 ms" title="Auto play speed (30 - 10000)">
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Start a new game automatically after a game over"><label for="autorestart">Auto restart</label></td>
+            <td class="input">
+              <input type="checkbox" id="autorestart">
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Pause auto play while the window is hidden"><label for="pausehidden">Pause hidden</label></td>
+            <td class="input">
+              <input type="checkbox" id="pausehidden">
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Auto play toggle and manual hint">Play</td>
+            <td class="input">
+              <button id="auto" title="Auto play">Auto</button>
+              <button id="hint" title="Show a hint">?</button>
+              <span id="hintcount"></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="section" colspan="2">Appearance</td>
+          </tr>
+          <tr>
+            <td class="data" title="Interface color scheme: follow the system, force light or force dark">Theme</td>
+            <td class="input radios">
+              <span class="opt"><input type="radio" name="thememode" id="thememode-light" value="light"><label for="thememode-light">Light</label></span>
+              <span class="opt"><input type="radio" name="thememode" id="thememode-dark" value="dark"><label for="thememode-dark">Dark</label></span>
+              <span class="opt"><input type="radio" name="thememode" id="thememode-auto" value="auto" checked><label for="thememode-auto">Auto</label></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Size of the board tiles: Small, Medium or Large (default)">Tile size</td>
+            <td class="input radios">
+              <span class="opt"><input type="radio" name="tilesize" id="tilesize-small" value="small"><label for="tilesize-small">Small</label></span>
+              <span class="opt"><input type="radio" name="tilesize" id="tilesize-medium" value="medium"><label for="tilesize-medium">Medium</label></span>
+              <span class="opt"><input type="radio" name="tilesize" id="tilesize-large" value="large" checked><label for="tilesize-large">Large</label></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Font size of the numbers on the tiles">Tile font size</td>
+            <td class="input radios">
+              <span class="opt"><input type="radio" name="tilefont" id="tilefont-small" value="small"><label for="tilefont-small">Small</label></span>
+              <span class="opt"><input type="radio" name="tilefont" id="tilefont-medium" value="medium"><label for="tilefont-medium">Medium</label></span>
+              <span class="opt"><input type="radio" name="tilefont" id="tilefont-large" value="large" checked><label for="tilefont-large">Large</label></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Play sounds on moves, merges, win and game over"><label for="soundcheck">Sound</label></td>
+            <td class="input">
+              <input type="checkbox" id="soundcheck">
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Sound volume: Quiet, Normal or Loud">Volume</td>
+            <td class="input radios">
+              <span class="opt"><input type="radio" name="volume" id="volume-quiet" value="quiet"><label for="volume-quiet">Quiet</label></span>
+              <span class="opt"><input type="radio" name="volume" id="volume-normal" value="normal" checked><label for="volume-normal">Normal</label></span>
+              <span class="opt"><input type="radio" name="volume" id="volume-loud" value="loud"><label for="volume-loud">Loud</label></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Reduce animations"><label for="motion">Motion</label></td>
+            <td class="input">
+              <input type="checkbox" id="motion">
+            </td>
+          </tr>
+          <tr>
+            <td class="data" title="Tile pop animations: On, Fast or Off">Animations</td>
+            <td class="input radios">
+              <span class="opt"><input type="radio" name="anim" id="anim-on" value="on" checked><label for="anim-on">On</label></span>
+              <span class="opt"><input type="radio" name="anim" id="anim-fast" value="fast"><label for="anim-fast">Fast</label></span>
+              <span class="opt"><input type="radio" name="anim" id="anim-off" value="off"><label for="anim-off">Off</label></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="section" colspan="2">Stats</td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <table class="stats">
+                <tr>
+                  <td>Played<span id="stat-played">0</span></td>
+                  <td>Won<span id="stat-won">0</span></td>
+                  <td>Best tile<span id="stat-max">0</span></td>
+                </tr>
+                <tr>
+                  <td>Moves<span id="stat-moves">0</span></td>
+                  <td>Merges<span id="stat-merges">0</span></td>
+                  <td>Time<span id="stat-time">0:00</span></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" class="input">
+              <button id="statreset" title="Reset all statistics">Reset Stats</button>
+              <button id="bestboard" title="Show the board from your best game">View Best Board</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="section" colspan="2">Danger Zone</td>
+          </tr>
+          <tr>
+            <td colspan="2" class="input center">
+              <button id="bestreset" title="Reset best scores for all board sizes">Reset Best</button>
+              <button id="exportbtn" title="Export settings and game to a file">Export</button>
+              <button id="importbtn" title="Import settings and game from a file">Import</button>
+              <button id="factory" title="Reset everything to the factory defaults">Factory Reset</button>
+              <input type="file" id="importfile" accept="application/json,.json" hidden>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" class="shortcut">Arrows / WASD move · U undo<br>Ctrl+Z undo · Ctrl+Shift+Z redo · Ctrl+Y redo<br>H hint · N new game · Space auto play</td>
+          </tr>
+        </table>
+      </div>
     </div>
-    <!-- -->
     <script type="text/javascript" src="resources/listeners.js"></script>
     <script type="text/javascript" src="index.js"></script>
   </body>

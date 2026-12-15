@@ -3,17 +3,21 @@ html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+}
+
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 body {
   color: #333;
   display: flex;
   font-size: 13px;
-  align-items: center;
-  justify-content: center;
   background-color: #fff;
+  align-items: flex-start;
+  justify-content: center;
   font-family: system-ui, sans-serif;
 }
 
@@ -24,7 +28,9 @@ table {
   font-family: system-ui, sans-serif;
 }
 
-table tr td, button, input {
+input,
+button,
+table tr td {
   font-size: 13px;
   user-select: none !important;
 }
@@ -33,22 +39,78 @@ button {
   transition: 300ms ease all;
 }
 
-input:focus {outline: none !important}
-button:focus {outline: none !important}
+input:focus:not(:focus-visible) {outline: none}
+button:focus:not(:focus-visible) {outline: none}
+
 input::-moz-focus-inner {border: 0 !important}
 input::-moz-focus-outer {border: 0 !important}
 button::-moz-focus-inner {border: 0 !important}
 button::-moz-focus-outer {border: 0 !important}
 
-.container {
-  width: 100%;
-  max-width: 400px;
-  overflow: hidden;
-  border: solid 1px rgba(0, 0, 0, 0.05);
+:focus-visible {
+  outline-offset: -2px;
+  outline: 2px solid #6b9fff;
 }
 
-.container > table {
-  border-spacing: 0 10px;
+.quick input:focus-visible,
+.quick button:focus-visible,
+.settings button:focus-visible,
+.settings input[type='number']:focus-visible {
+  outline-offset: -2px;
+  outline: 2px solid #6b9fff;
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  overflow: clip;
+  max-width: 450px;
+  border: solid 1px rgba(0, 0, 0, 0.05);
+  border-top: 0;
+}
+
+.container > * > table {
+  border-spacing: 0 5px;
+}
+
+html[quickbar='show'][quicktoggle='show'] .container > * > table {
+  border-spacing: 0;
+}
+
+.status {
+  margin: 0 auto;
+  max-width: 450px;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: calc(100% - 20px);
+}
+
+.status tr td {
+  padding: 5px 0 2px;
+  text-align: center;
+}
+
+.status .label {
+  color: #777;
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.status .value {
+  font-size: 16px;
+  font-weight: 600;
+  overflow: hidden;
+  line-height: 28px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.boardwrap {
+  margin: 0 auto;
+  max-width: 350px;
+  position: relative;
 }
 
 .main {
@@ -63,6 +125,43 @@ button::-moz-focus-outer {border: 0 !important}
   font-family: system-ui, sans-serif;
 }
 
+.main[data-size='3'] {
+  max-width: 300px;
+  max-height: 300px;
+}
+
+html[tile='small'] .main {
+  max-width: 280px;
+  max-height: 280px;
+}
+
+html[tile='small'] .main[data-size='3'] {
+  max-width: 240px;
+  max-height: 240px;
+}
+
+html[tile='small'] .boardwrap {
+  max-width: 280px;
+}
+
+html[tile='large'] .main {
+  max-width: 420px;
+  max-height: 420px;
+}
+
+html[tile='large'] .main[data-size='3'] {
+  max-width: 360px;
+  max-height: 360px;
+}
+
+html[tile='large'] .boardwrap {
+  max-width: 420px;
+}
+
+html[tile='large'] .container {
+  max-width: 450px;
+}
+
 .main tr td {
   margin: 0;
   padding: 0;
@@ -75,32 +174,365 @@ button::-moz-focus-outer {border: 0 !important}
   background-color: rgba(0, 0, 0, 0.01);
 }
 
-.main tr td[type="pop-in"] {animation: popin 0.5s}
-.main tr td[mode="pop-out"] {animation: popout 0.5s}
+.main tr td[type='pop-in'] {animation: popin 0.5s}
+.main tr td[mode='pop-out'] {animation: popout 0.5s}
 
-.settings, .keyboard {
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.overlay[hidden] {display: none}
+
+.overlay-card {
+  max-width: 260px;
+  padding: 14px 16px;
+  text-align: center;
+  border-radius: 3px;
+  background-color: #fff;
+  border: solid 1px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.overlay-title {
+  font-size: 16px;
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+
+.overlay-text {
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.overlay-actions {
+  gap: 5px;
+  display: flex;
+  justify-content: center;
+}
+
+.overlay-actions button {
+  height: 38px;
+  color: #c7431e;
+  cursor: pointer;
+  padding: 0 15px;
+  font-size: 13px;
+  background: #fff;
+  min-width: 100px;
+  text-align: center;
+  border-radius: 3px;
+  white-space: nowrap;
+  font-weight: normal;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  transition: 300ms ease background-color;
+  border: solid 1px rgba(246, 94, 59, 0.3);
+}
+
+.overlay-actions button:hover {
+  background: rgba(246, 94, 59, 0.12);
+}
+
+.overlay-grid {
+  display: grid;
+  gap: 2px;
+  margin: 0 auto 10px;
+  max-width: 200px;
+}
+
+.overlay-grid div {
+  display: flex;
+  line-height: 1;
+  aspect-ratio: 1;
+  font-size: 11px;
+  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  border: solid 1px rgba(0, 0, 0, 0.1);
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.overlay-grid[hidden] {display: none}
+
+.view {
+  width: calc(100% - 20px);
+  margin: auto;
+}
+
+#view-settings {
+  width: calc(100% - 10px);
+  margin: auto;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.settingshead {
+  top: 0;
+  padding: 0;
+  z-index: 11;
+  height: 52px;
+  display: flex;
+  position: sticky;
+  align-items: center;
+  background-color: #fff;
+  justify-content: space-between;
+  border-bottom: solid 1px rgba(0, 0, 0, 0.06);
+}
+
+#backbutton,
+#reloadbutton {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+  transition: 300ms ease background-color;
+}
+
+#backbutton:hover,
+#reloadbutton:hover {
+  background-color: rgba(246, 94, 59, 0.12);
+}
+
+#backbutton svg,
+#reloadbutton svg {
+  fill: #555;
+  pointer-events: none;
+}
+
+#backbutton:hover svg,
+#reloadbutton:hover svg {
+  fill: #f65e3b;
+}
+
+.settings {
+  margin: 0 auto;
+  border-spacing: 0;
+  padding: 0 0 10px;
+}
+
+.settings tr td {
+  border: 0;
+  margin: 0;
+  color: #333;
+  padding: 10px;
+  overflow: hidden;
+  border-bottom: solid 1px rgba(0, 0, 0, 0.05);
+}
+
+.settings tr:last-child td {
+  border-bottom: 0;
+}
+
+.settings tr td.section {
+  padding: 10px;
+  color: #c7431e;
+  font-size: 11px;
+  font-weight: 600;
+  border-bottom: 0;
+  border-radius: 3px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background-color: rgba(246, 94, 59, 0.1);
+}
+
+.settings tr td.data {
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: system-ui, sans-serif;
+}
+
+.settings tr td.data label {
+  cursor: pointer;
+}
+
+.settings tr td.input {
+  font-size: 13px;
+  text-align: right;
+  font-family: system-ui, sans-serif;
+}
+
+.settings tr td.input.center {
+  text-align: center;
+}
+
+.settings button {
+  width: auto;
+  height: 38px;
+  outline: none;
+  margin: 5px 0;
+  color: #c7431e;
+  padding: 0 10px;
+  cursor: pointer;
+  font-size: 13px;
+  min-width: 95px;
+  overflow: hidden;
+  line-height: 36px;
+  text-align: center;
+  border-radius: 3px;
+  white-space: nowrap;
+  display: inline-block;
+  background-color: #fff;
+  vertical-align: middle;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+  font-family: system-ui, sans-serif;
+  transition: 300ms ease background-color;
+  border: solid 1px rgba(246, 94, 59, 0.3);
+}
+
+.settings button:hover {
+  background-color: rgba(246, 94, 59, 0.12);
+}
+
+.settings button#hint {
+  min-width: 42px;
+  font-weight: 700;
+}
+
+.settings #hintcount {
+  color: #888;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.settings input[type='number'] {
+  margin: 0;
+  outline: 0;
+  color: #333;
+  width: 95px;
+  height: 38px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  line-height: 38px;
+  border-radius: 3px;
+  box-sizing: border-box;
+  background-color: #fff;
+  font-variant-numeric: tabular-nums;
+  font-family: system-ui, sans-serif;
+  border: solid 1px rgba(246, 94, 59, 0.3);
+}
+
+.settings input[type='number']:hover {
+  border-color: rgba(246, 94, 59, 0.55);
+}
+
+.settings .radios {
+  white-space: nowrap;
+}
+
+.settings .radios .opt {
+  white-space: nowrap;
+}
+
+.settings .radios input {
+  width: auto;
+  margin: 0 10px;
+  vertical-align: middle;
+}
+
+.settings .radios label {
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.settings input[type='checkbox'] {
+  cursor: pointer;
+}
+
+.settings input[type='radio'],
+.settings input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 10px;
+  vertical-align: middle;
+}
+
+.settings .stats {
+  width: 100%;
+  margin: 5px 0;
+  border-spacing: 2px;
+  table-layout: fixed;
+}
+
+.settings .stats tr td {
+  color: #333;
+  padding: 5px;
+  font-size: 11px;
+  border-bottom: 0;
+  text-align: center;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.settings .stats span {
+  display: block;
+  font-size: 14px;
+  margin-top: 5px;
+  text-transform: none;
+}
+
+.settings .shortcut {
+  color: #888;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+  padding: 10px 2px 2px;
+}
+
+.toggle {
+  line-height: 0;
+  padding: 10px 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+.toggle svg,
+.pointer svg {
+  fill: #555 !important;
+  vertical-align: middle;
+}
+
+.quick, .half table {
   border: 0;
   padding: 0;
   table-layout: fixed;
 }
 
-.settings {
+.quick {
   display: none;
-  max-width: 350px;
+  margin: 0 auto;
   border-spacing: 0;
+  max-width: calc(450px - 80px);
 }
 
-.settings[toggle='hide'] {display: none}
-.settings[toggle='show'] {display: table}
+html[quicktoggle='hide'] .quick {display: none}
+html[quicktoggle='show'] .quick {display: table}
 
-.settings tr td {
+html[quickbar='show'][quicktoggle='show'] .status {display: none}
+
+.quick tr td {
   border: 0;
   margin: 0;
   padding: 0;
   color: #333;
 }
 
-.settings button, .settings input {
+.quick button, .quick input {
   margin: 0;
   padding: 0;
   color: #333;
@@ -109,8 +541,8 @@ button::-moz-focus-outer {border: 0 !important}
   outline: none;
   font-size: 13px;
   overflow: hidden;
-  font-weight: 600;
   text-align: center;
+  font-weight: normal;
   white-space: nowrap;
   vertical-align: middle;
   box-sizing: border-box;
@@ -122,25 +554,49 @@ button::-moz-focus-outer {border: 0 !important}
   transition: 300ms ease background-color;
 }
 
-.settings #score {
+.quick #quickscore {
   font-size: 15px;
 }
 
-.settings button:hover {
+.quick button:hover {
   background: rgba(0, 0, 0, 0.1);
 }
 
-.settings input {
-  width: 100%;
+.quick input {
   height: 42px;
-  text-align: center;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.half {
+  width: 50%;
+}
+
+.half table {
+  width: 100%;
+  border-spacing: 1px;
+}
+
+.half table #qhint {
+  font-weight: bold;
+}
+
+html[quickbar='hide'] #toggle,
+html[quickbar='hide'] .quick {
+  display: none;
+}
+
+html[newgame='hide'] #newgame {
+  display: none;
 }
 
 .keyboard {
+  border: 0;
   padding: 0;
-  max-width: 350px;
   margin: 10px auto;
   border-spacing: 1px;
+  table-layout: fixed;
+  max-width: calc(450px - 80px);
 }
 
 .keyboard tr td {
@@ -170,6 +626,7 @@ button::-moz-focus-outer {border: 0 !important}
 .keyboard tr td svg {
   fill: #fff;
   vertical-align: middle;
+  pointer-events: none;
 }
 
 .keyboard tr td, .settings button[id] {
@@ -181,43 +638,27 @@ button::-moz-focus-outer {border: 0 !important}
 
 .color {
   width: 100%;
-  max-width: 350px;
   border-spacing: 1px 0;
+  max-width: calc(450px - 80px);
 }
 
 .color tr td {
   height: 26px;
-}
-
-.color tr td {
   cursor: pointer;
   border-radius: 0;
   transition: 100ms ease all;
 }
 
 .color tr td:hover {
-  transform: scale(1.5);
+  filter: brightness(1.12);
 }
 
-.toggle {
-  line-height: 0;
-  padding: 10px 0;
-  cursor: pointer;
-  text-align: center;
+.color tr td.selected {
+  box-shadow: inset 0 0 0 2px #333;
 }
 
-.half {
-  width: 50%;
-}
-
-.half table {
-  width: 100%;
-  table-layout: fixed;
-  border-spacing: 1px;
-}
-
-.half table #hint {
-  font-weight: bold;
+#swatch-classic {
+  background-color: #8f7a66;
 }
 
 .pointer {
@@ -225,10 +666,18 @@ button::-moz-focus-outer {border: 0 !important}
   background-color: transparent !important;
 }
 
-.toggle svg,
+.dim {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
 .pointer svg {
   fill: #555 !important;
   vertical-align: middle;
+}
+
+#sound.off svg {
+  opacity: 0.35;
 }
 
 .toolbar {
@@ -264,6 +713,10 @@ button::-moz-focus-outer {border: 0 !important}
 	vertical-align: middle;
 }
 
+html[view='settings'] .toolbar {
+  display: none;
+}
+
 @keyframes popin {
   0% {opacity: 0; transform: scale(0.5)}
   100% {opacity: 1; transform: scale(1)}
@@ -274,9 +727,86 @@ button::-moz-focus-outer {border: 0 !important}
   100% {opacity: 1; transform: scale(1)}
 }
 
-@media (max-width: 450px) {
+html[anim='fast'] .main tr td[type='pop-in'],
+html[anim='fast'] .main tr td[mode='pop-out'] {
+  animation-duration: 0.15s;
+}
+
+html[anim='off'] .main tr td[type='pop-in'],
+html[anim='off'] .main tr td[mode='pop-out'] {
+  animation: none;
+}
+
+html[anim='off'] button,
+html[anim='off'] #backbutton,
+html[anim='off'] .color tr td,
+html[anim='off'] .toolbar div,
+html[anim='off'] #reloadbutton,
+html[anim='off'] .keyboard tr td {
+  transition: none;
+}
+
+html[motion='reduced'] .main tr td[type='pop-in'],
+html[motion='reduced'] .main tr td[mode='pop-out'] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main tr td[type='pop-in'],
+  .main tr td[mode='pop-out'] {
+    animation: none;
+  }
+  button,
+  .color tr td,
+  .toolbar div,
+  .keyboard tr td {
+    transition: none;
+  }
+}
+
+@media (max-width: 550px) {
+  .container {
+    border-left: 0;
+    border-right: 0;
+  }
   .toolbar {
-    display: none;
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    background-color: #fff;
+    justify-content: flex-end;
+    border-bottom: solid 1px rgba(0, 0, 0, 0.05);
+  }
+  .toolbar div {
+    width: 100%;
+    height: 38px;
+    line-height: 38px;
+  }
+  #view-game {
+    padding-top: 38px;
+  }
+  html[quickbar='show'][quicktoggle='show'] #view-game {
+    padding-top: 35px;
+  }
+  #view-settings {
+    width: 100%;
+    margin: auto;
+  }
+  .settings {
+    padding: 0;
+  }
+  .settings tr td {
+    padding: 5px 10px;
+  }
+  .settings button {
+    min-width: auto;
+  }
+  .settings .radios {
+    white-space: normal;
+  }
+  .settings .stats {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -287,14 +817,21 @@ button::-moz-focus-outer {border: 0 !important}
   .keyboard tr td {
       height: 32px;
   }
-  .settings button, .settings input {
+  .quick button, .quick input,
+  .settings button, .settings input[type='number'] {
     font-size: 10px;
   }
 }
 
-html[context="webapp"] .toolbar #reload,
-html[context="webapp"] .toolbar #support,
-html[context="webapp"] .toolbar #donation {
+html[context='win'] #popout svg.window,
+html[context='tab'] #popout svg.tab {
+  display: none;
+}
+
+html[context='webapp'] .toolbar #reload,
+html[context='webapp'] .toolbar #popout,
+html[context='webapp'] .toolbar #support,
+html[context='webapp'] .toolbar #donation {
   display: none;
 }
 
@@ -313,6 +850,13 @@ html[theme='dark'] .toolbar div:hover {
   background-color: rgb(255 255 255 / 5%);
 }
 
+@media (max-width: 540px) {
+  html[theme='dark'] .toolbar {
+    background-color: #1e1e1e;
+    border-bottom-color: rgb(255 255 255 / 5%);
+  }
+}
+
 html[theme='dark'] .keyboard tr td {
   background-color: rgb(0 0 0 / 25%);
 }
@@ -326,23 +870,109 @@ html[theme='dark'] .keyboard tr #undo:hover {
   background-color: rgb(255 255 255 / 5%) !important;
 }
 
-html[theme='dark'] .settings input,
-html[theme='dark'] .settings button {
-  background-color: rgb(255 255 255 / 5%);
+html[theme='dark'] .settingshead {
+  background-color: #1e1e1e;
+  border-color: rgb(255 255 255 / 10%);
 }
 
-html[theme='dark'] .settings input,
-html[theme='dark'] .settings tr td,
-html[theme='dark'] .settings button {
+html[theme='dark'] #backbutton:hover,
+html[theme='dark'] #reloadbutton:hover {
+  background-color: rgb(246 94 59 / 20%);
+}
+
+html[theme='dark'] #backbutton svg,
+html[theme='dark'] #reloadbutton svg {
+  fill: #ebebeb;
+}
+
+html[theme='dark'] .settings tr td {
   color: #ebebeb;
+  border-bottom-color: rgb(255 255 255 / 8%);
+}
+
+html[theme='dark'] .settings tr td.section {
+  color: #f77151;
+  background-color: rgb(246 94 59 / 15%);
+}
+
+html[theme='dark'] .settings button {
+  color: #f77151;
+  background-color: rgb(255 255 255 / 5%);
+  border-color: rgb(246 94 59 / 40%);
+}
+
+html[theme='dark'] .settings button:hover {
+  background-color: rgb(246 94 59 / 15%);
+}
+
+html[theme='dark'] .settings input[type='number'] {
+  color: #ebebeb;
+  background-color: rgb(255 255 255 / 5%);
+  border-color: rgb(246 94 59 / 40%);
+}
+
+html[theme='dark'] .quick input,
+html[theme='dark'] .quick button {
+  color: #ebebeb;
+  background-color: rgb(255 255 255 / 5%);
+  border-color: rgb(255 255 255 / 15%);
+}
+
+html[theme='dark'] .quick tr td {
+  color: #ebebeb;
+}
+
+html[theme='dark'] .settings .stats tr td {
+  color: #ebebeb;
+  background: rgb(255 255 255 / 5%);
+}
+
+html[theme='dark'] .overlay {
+  background-color: rgba(30, 30, 30, 0.85);
+}
+
+html[theme='dark'] .overlay-card {
+  background-color: #252525;
+  border-color: rgb(255 255 255 / 15%);
+}
+
+html[theme='dark'] .overlay-text {
+  color: #aaa;
+}
+
+html[theme='dark'] .overlay-title {
+  color: #ebebeb;
+}
+
+html[theme='dark'] .overlay-actions button {
+  color: #f77151;
+  background: rgb(255 255 255 / 5%);
+  border-color: rgb(246 94 59 / 40%);
+}
+
+html[theme='dark'] .overlay-grid div {
+  background-color: rgb(255 255 255 / 5%);
+  border-color: rgb(255 255 255 / 15%);
 }
 
 html[theme='dark'] .container,
 html[theme='dark'] .main tr td,
-html[theme='dark'] .keyboard tr td,
-html[theme='dark'] .settings input,
-html[theme='dark'] .settings button {
+html[theme='dark'] .keyboard tr td {
   border-color: rgb(255 255 255 / 15%);
+}
+
+html[theme='dark'] .status .label,
+html[theme='dark'] .settings .shortcut,
+html[theme='dark'] .settings #hintcount {
+  color: #999;
+}
+
+html[theme='dark'] .status .value {
+  color: #ebebeb;
+}
+
+html[theme='dark'] .color tr td.selected {
+  box-shadow: inset 0 0 0 2px #ebebeb;
 }
 
 html[theme='dark'] .toggle svg,
